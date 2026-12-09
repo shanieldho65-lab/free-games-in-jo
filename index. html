@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Games in JO | Colorful Gaming Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron & Plus Jakarta Sans & Noto Sans Malayalam -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Noto Sans Malayalam', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#090514',
+                            card: '#130b29',
+                            pink: '#ff007f',
+                            cyan: '#00f0ff',
+                            purple: '#9d00ff',
+                            yellow: '#ffe600',
+                            green: '#00ff88'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient-x': 'gradient-x 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+                            '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090514;
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.22) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(255, 0, 127, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(0, 240, 255, 0.18) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism & Neon Glow Utilities */
+        .glass-panel {
+            background: rgba(20, 12, 46, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.35), inset 0 0 10px rgba(255, 0, 127, 0.15);
+            border: 1px solid rgba(255, 0, 127, 0.6);
+        }
+
+        .neon-border-cyan {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.35), inset 0 0 10px rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(0, 240, 255, 0.6);
+        }
+
+        .game-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px -5px rgba(255, 0, 127, 0.4), 0 0 20px rgba(0, 240, 255, 0.3);
+            border-color: #00f0ff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090514;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff007f, #9d00ff, #00f0ff);
+            border-radius: 9999px;
+        }
+
+        /* Game Canvas Styling */
+        #miniGameCanvas {
+            background: radial-gradient(circle at center, #1a0b3b 0%, #070312 100%);
+            border-radius: 1rem;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-cyber-pink selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <div onclick="switchTab('home')" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyber-pink via-cyber-purple to-cyber-cyan p-0.5 shadow-lg shadow-cyber-pink/40 group-hover:rotate-12 transition-transform">
+                        <div class="w-full h-full bg-cyber-dark rounded-[14px] flex items-center justify-center">
+                            <i class="fa-solid fa-gamepad text-xl bg-gradient-to-r from-cyber-cyan to-cyber-pink bg-clip-text text-transparent"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-xl sm:text-2xl tracking-wider bg-gradient-to-r from-cyber-cyan via-white to-cyber-pink bg-clip-text text-transparent">
+                            FREE GAMES IN <span class="text-cyber-yellow">JO</span>
+                        </span>
+                        <span class="block text-[10px] text-cyan-300 tracking-widest uppercase font-semibold">Ultimate Free Arcade Hub</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden md:flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn active px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all bg-gradient-to-r from-cyber-pink to-cyber-purple text-white shadow-lg shadow-cyber-pink/30">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home / ഹോം</span>
+                    </button>
+                    <button onclick="switchTab('add-game')" id="nav-add-game" class="nav-btn px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 text-gray-300 hover:text-white hover:bg-white/10 transition-all">
+                        <i class="fa-solid fa-circle-plus text-cyber-green"></i>
+                        <span>Add Game / ഗെയിം ചേർക്കുക</span>
+                    </button>
+                    <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 text-gray-300 hover:text-white hover:bg-white/10 transition-all">
+                        <i class="fa-solid fa-user-astronaut text-cyber-cyan"></i>
+                        <span>Profile / പ്രൊഫൈൽ</span>
+                    </button>
+                </nav>
+
+                <!-- Quick Profile Pill -->
+                <div onclick="switchTab('profile')" class="flex items-center gap-3 cursor-pointer glass-panel px-3 py-1.5 rounded-2xl hover:border-cyber-cyan transition-all">
+                    <div class="text-right hidden sm:block">
+                        <p id="header-username" class="text-sm font-bold text-white leading-tight">CyberGamer_KL</p>
+                        <p class="text-xs font-semibold text-cyber-yellow"><i class="fa-solid fa-bolt mr-1"></i>LVL <span id="header-level">12</span></p>
+                    </div>
+                    <div id="header-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyber-pink to-cyber-cyan flex items-center justify-center text-xl shadow-md">
+                        👾
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom/Secondary Nav Bar -->
+        <div class="md:hidden flex justify-around border-t border-white/10 bg-cyber-dark/90 py-2 px-2">
+            <button onclick="switchTab('home')" id="mob-nav-home" class="flex-1 py-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-cyber-pink">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Home</span>
+            </button>
+            <button onclick="switchTab('add-game')" id="mob-nav-add-game" class="flex-1 py-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-gray-400">
+                <i class="fa-solid fa-plus-circle text-base text-cyber-green"></i>
+                <span>Add Game</span>
+            </button>
+            <button onclick="switchTab('profile')" id="mob-nav-profile" class="flex-1 py-2 rounded-xl text-xs font-bold flex flex-col items-center gap-1 text-gray-400">
+                <i class="fa-solid fa-user-astronaut text-base text-cyber-cyan"></i>
+                <span>Profile</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================== 1. HOME VIEW ==================== -->
+        <section id="view-home" class="space-y-10 animate-fadeIn">
+            
+            <!-- Colorful Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden p-6 sm:p-10 lg:p-12 border border-white/15 shadow-2xl bg-gradient-to-r from-[#28094a] via-[#4a084e] to-[#083854] animate-gradient-x">
+                <!-- Decorative Glowing Orbs -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-cyber-pink/40 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyber-cyan/40 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cyber-yellow/50 text-cyber-yellow text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-cyber-green animate-ping"></span>
+                            Featured Arcade Experience
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-black leading-tight">
+                            Play, Create & Conquer <br>
+                            <span class="bg-gradient-to-r from-cyber-cyan via-cyber-yellow to-cyber-pink bg-clip-text text-transparent">
+                                Free Games in JO!
+                            </span>
+                        </h1>
+                        <p class="text-gray-200 text-base sm:text-lg max-w-xl leading-relaxed">
+                            Free Games in JO-യിലേക്ക് സ്വാഗതം! നിങ്ങളുടെ പ്രിയപ്പെട്ട ഗെയിമുകൾ സൗജന്യമായി കളിക്കൂ, പുതിയ ഗെയിമുകൾ ആഡ് ചെയ്യൂ!
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="launchBuiltInGame('shooter')" class="px-7 py-3.5 rounded-2xl font-bold text-white bg-gradient-to-r from-cyber-pink via-purple-600 to-cyber-cyan hover:opacity-95 shadow-lg shadow-cyber-pink/40 flex items-center gap-2.5 transform hover:scale-105 transition-all">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Cyber Blaster Now</span>
+                            </button>
+                            <button onclick="switchTab('add-game')" class="px-7 py-3.5 rounded-2xl font-bold text-white glass-panel hover:bg-white/15 border border-cyber-green/50 flex items-center gap-2.5 transform hover:scale-105 transition-all">
+                                <i class="fa-solid fa-plus text-cyber-green"></i>
+                                <span>Add Your Game</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Floating Visual Card -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-sm glass-panel rounded-3xl p-5 neon-border-cyan animate-float relative">
+                            <div class="aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 relative flex items-center justify-center mb-4">
+                                <div class="text-center">
+                                    <div class="text-6xl mb-2">🚀</div>
+                                    <span class="font-display font-bold text-sm tracking-widest text-cyber-cyan uppercase">Instant Play Ready</span>
+                                </div>
+                                <span class="absolute top-3 right-3 bg-cyber-yellow text-black font-black text-xs px-3 py-1 rounded-full">
+                                    HOT 🔥
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-white">Cyber Star Blaster</h3>
+                                    <p class="text-xs text-cyan-300">Built-in Arcade Shooter • 60 FPS</p>
+                                </div>
+                                <button onclick="launchBuiltInGame('shooter')" class="w-11 h-11 rounded-xl bg-cyber-green text-black font-bold flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-cyber-green/40">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Category Filter Bar -->
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-center glass-panel p-4 rounded-3xl">
+                <!-- Category Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar" id="category-filters">
+                    <button onclick="filterGames('All')" data-cat="All" class="cat-pill active px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-cyber-cyan to-blue-500 text-black shadow-md whitespace-nowrap">
+                        🌈 All Games
+                    </button>
+                    <button onclick="filterGames('Arcade')" data-cat="Arcade" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/15 whitespace-nowrap">
+                        🕹️ Arcade
+                    </button>
+                    <button onclick="filterGames('Action')" data-cat="Action" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/15 whitespace-nowrap">
+                        ⚔️ Action
+                    </button>
+                    <button onclick="filterGames('Racing')" data-cat="Racing" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/15 whitespace-nowrap">
+                        🏎️ Racing
+                    </button>
+                    <button onclick="filterGames('Puzzle')" data-cat="Puzzle" class="cat-pill px-4 py-2 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/15 whitespace-nowrap">
+                        🧩 Puzzle
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cyber-pink"></i>
+                    <input type="text" id="search-input" oninput="renderGames()" placeholder="Search games... / തിരയുക" 
+                        class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-cyber-dark/80 border border-white/15 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-cyber-cyan transition-colors">
+                </div>
+            </div>
+
+            <!-- Games Grid Header -->
+            <div class="flex items-center justify-between">
+                <h2 class="font-display text-2xl font-bold flex items-center gap-3">
+                    <span class="w-3 h-8 rounded-full bg-gradient-to-b from-cyber-pink to-cyber-yellow"></span>
+                    <span>Game Library (<span id="games-count" class="text-cyber-cyan">0</span>)</span>
+                </h2>
+                <button onclick="switchTab('add-game')" class="text-sm font-bold text-cyber-green hover:underline flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> Add More Games
+                </button>
+            </div>
+
+            <!-- Dynamic Games Grid -->
+            <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Game Cards Injected via JavaScript -->
+            </div>
+        </section>
+
+
+        <!-- ==================== 2. ADD GAME VIEW ==================== -->
+        <section id="view-add-game" class="hidden max-w-3xl mx-auto animate-fadeIn">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 neon-border-pink relative overflow-hidden">
+                <div class="mb-8">
+                    <span class="px-3 py-1 rounded-full bg-cyber-green/20 text-cyber-green text-xs font-bold uppercase tracking-wider">
+                        Creator Studio
+                    </span>
+                    <h2 class="font-display text-3xl font-black mt-2 bg-gradient-to-r from-cyber-yellow via-cyber-pink to-cyber-cyan bg-clip-text text-transparent">
+                        Add New Game / പുതിയ ഗെയിം ചേർക്കുക
+                    </h2>
+                    <p class="text-gray-300 text-sm mt-1">
+                        നിങ്ങളുടെ ഗെയിമിന്റെ വിവരങ്ങൾ താഴെ നൽകുക. ചേർക്കുന്ന ഗെയിമുകൾ ഉടൻ തന്നെ ഹോം പേജിൽ കാണാം!
+                    </p>
+                </div>
+
+                <form id="add-game-form" onsubmit="handleAddGame(event)" class="space-y-6">
+                    <!-- Game Title -->
+                    <div>
+                        <label class="block text-sm font-bold text-cyan-300 mb-2">Game Title / ഗെയിമിന്റെ പേര് *</label>
+                        <input type="text" id="game-title" required placeholder="e.g., Cyber Drift 2077"
+                            class="w-full px-4 py-3 rounded-2xl bg-cyber-dark/90 border border-white/15 text-white focus:outline-none focus:border-cyber-pink">
+                    </div>
+
+                    <!-- Category & Playable Mode -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-cyan-300 mb-2">Category / വിഭാഗം *</label>
+                            <select id="game-category" class="w-full px-4 py-3 rounded-2xl bg-cyber-dark/90 border border-white/15 text-white focus:outline-none focus:border-cyber-cyan">
+                                <option value="Arcade">🕹️ Arcade</option>
+                                <option value="Action">⚔️ Action</option>
+                                <option value="Racing">🏎️ Racing</option>
+                                <option value="Puzzle">🧩 Puzzle</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-cyan-300 mb-2">Playable Engine / ഗെയിം മോഡ് *</label>
+                            <select id="game-engine" class="w-full px-4 py-3 rounded-2xl bg-cyber-dark/90 border border-white/15 text-white focus:outline-none focus:border-cyber-cyan">
+                                <option value="shooter">🚀 Built-in: Space Shooter</option>
+                                <option value="reflex">⚡ Built-in: Neon Reflex Clicker</option>
+                                <option value="brick">🧱 Built-in: Cyber Brick Breaker</option>
+                                <option value="external">🌐 External Game Link (URL)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Optional External Link -->
+                    <div id="external-url-group" class="hidden">
+                        <label class="block text-sm font-bold text-cyber-yellow mb-2">External Game URL (Optional)</label>
+                        <input type="url" id="game-url" placeholder="https://example.com/play-game"
+                            class="w-full px-4 py-3 rounded-2xl bg-cyber-dark/90 border border-white/15 text-white focus:outline-none focus:border-cyber-yellow">
+                    </div>
+
+                    <!-- Colorful Cover Theme Selector -->
+                    <div>
+                        <label class="block text-sm font-bold text-cyan-300 mb-2">Select Colorful Card Theme & Icon *</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="theme-presets">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="coverTheme" value="from-pink-600 via-purple-700 to-indigo-800|👾" checked class="hidden peer">
+                                <div class="p-3 rounded-2xl bg-gradient-to-br from-pink-600 via-purple-700 to-indigo-800 text-center border-2 border-transparent peer-checked:border-cyber-yellow peer-checked:scale-105 transition-all">
+                                    <span class="text-3xl block">👾</span>
+                                    <span class="text-xs font-bold mt-1 block">Neon Pink</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="coverTheme" value="from-cyan-500 via-blue-600 to-purple-800|🚀" class="hidden peer">
+                                <div class="p-3 rounded-2xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-800 text-center border-2 border-transparent peer-checked:border-cyber-yellow peer-checked:scale-105 transition-all">
+                                    <span class="text-3xl block">🚀</span>
+                                    <span class="text-xs font-bold mt-1 block">Electric Cyan</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="coverTheme" value="from-amber-500 via-orange-600 to-red-700|🔥" class="hidden peer">
+                                <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-600 to-red-700 text-center border-2 border-transparent peer-checked:border-cyber-yellow peer-checked:scale-105 transition-all">
+                                    <span class="text-3xl block">🔥</span>
+                                    <span class="text-xs font-bold mt-1 block">Solar Blaze</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="coverTheme" value="from-emerald-500 via-teal-600 to-cyan-800|🐉" class="hidden peer">
+                                <div class="p-3 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-800 text-center border-2 border-transparent peer-checked:border-cyber-yellow peer-checked:scale-105 transition-all">
+                                    <span class="text-3xl block">🐉</span>
+                                    <span class="text-xs font-bold mt-1 block">Toxic Emerald</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm font-bold text-cyan-300 mb-2">Short Description / വിവരണം *</label>
+                        <textarea id="game-desc" rows="3" required placeholder="ഗെയിമിനെക്കുറിച്ച് ചെറിയൊരു വിവരണം നൽകുക..."
+                            class="w-full px-4 py-3 rounded-2xl bg-cyber-dark/90 border border-white/15 text-white focus:outline-none focus:border-cyber-pink"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex items-center justify-end gap-4 pt-2">
+                        <button type="button" onclick="switchTab('home')" class="px-6 py-3 rounded-2xl font-bold text-gray-300 hover:bg-white/10 transition-all">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-8 py-3.5 rounded-2xl font-bold text-black bg-gradient-to-r from-cyber-green via-cyber-cyan to-cyber-yellow hover:opacity-95 shadow-lg shadow-cyber-green/30 flex items-center gap-2 transform hover:scale-105 transition-all">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>Publish Game / ഗെയിം പ്രസിദ്ധീകരിക്കുക</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ==================== 3. ACCOUNT PROFILE VIEW ==================== -->
+        <section id="view-profile" class="hidden space-y-8 animate-fadeIn">
+            
+            <!-- Top Profile Banner Card -->
+            <div class="glass-panel rounded-3xl overflow-hidden border border-white/15">
+                <!-- Colorful Gradient Cover -->
+                <div class="h-36 sm:h-44 bg-gradient-to-r from-cyber-pink via-cyber-purple to-cyber-cyan relative">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+                </div>
+
+                <div class="px-6 sm:px-10 pb-8 relative">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between -mt-14 sm:-mt-16 gap-4">
+                        <div class="flex flex-col sm:flex-row sm:items-end gap-5">
+                            <!-- Profile Avatar -->
+                            <div id="profile-avatar-display" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-tr from-cyber-yellow via-cyber-pink to-cyber-cyan p-1 shadow-2xl">
+                                <div class="w-full h-full bg-cyber-dark rounded-[20px] flex items-center justify-center text-6xl" id="profile-emoji">
+                                    👾
+                                </div>
+                            </div>
+                            <div class="pb-1">
+                                <div class="flex items-center gap-3 flex-wrap">
+                                    <h2 id="profile-name-display" class="font-display text-2xl sm:text-3xl font-black text-white">CyberGamer_KL</h2>
+                                    <span class="px-3 py-1 rounded-full bg-cyber-yellow/20 border border-cyber-yellow text-cyber-yellow text-xs font-bold">
+                                        PRO GAMER
+                                    </span>
+                                </div>
+                                <p id="profile-bio-display" class="text-gray-300 text-sm mt-1">Neon Arcade Lover | High Score Hunter 🎮✨</p>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleEditProfile()" class="px-5 py-2.5 rounded-2xl font-bold text-sm bg-white/10 hover:bg-white/20 border border-cyber-cyan/50 text-cyber-cyan flex items-center gap-2 self-start sm:self-end transition-all">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Edit Profile / എഡിറ്റ്</span>
+                        </button>
+                    </div>
+
+                    <!-- XP & Level Progress Bar -->
+                    <div class="mt-8 bg-cyber-dark/70 p-4 rounded-2xl border border-white/10">
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span class="text-cyber-cyan">LEVEL <span id="profile-level">12</span></span>
+                            <span class="text-cyber-yellow"><span id="profile-xp">2,450</span> / 3,000 XP</span>
+                        </div>
+                        <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden p-0.5">
+                            <div id="xp-bar-fill" class="h-full rounded-full bg-gradient-to-r from-cyber-pink via-cyber-yellow to-cyber-green transition-all duration-500" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Profile Form (Hidden by Default) -->
+            <div id="edit-profile-panel" class="hidden glass-panel rounded-3xl p-6 sm:p-8 neon-border-cyan">
+                <h3 class="font-display text-xl font-bold text-cyber-cyan mb-4">Customize Gamer Profile</h3>
+                <form onsubmit="saveProfile(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Gamer Name</label>
+                            <input type="text" id="edit-username" required class="w-full px-4 py-3 rounded-2xl bg-cyber-dark border border-white/15 text-white focus:border-cyber-cyan focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Gamer Bio / Tagline</label>
+                            <input type="text" id="edit-bio" required class="w-full px-4 py-3 rounded-2xl bg-cyber-dark border border-white/15 text-white focus:border-cyber-cyan focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Choose Avatar Icon</label>
+                        <div class="flex flex-wrap gap-3" id="avatar-picker">
+                            <button type="button" onclick="selectAvatar('👾')" class="avatar-opt w-12 h-12 rounded-2xl bg-white/10 text-2xl hover:scale-110 transition-transform border-2 border-cyber-pink">👾</button>
+                            <button type="button" onclick="selectAvatar('🦊')" class="avatar-opt w-12 h-12 rounded-2xl bg-white/10 text-2xl hover:scale-110 transition-transform border-2 border-transparent">🦊</button>
+                            <button type="button" onclick="selectAvatar('🤖')" class="avatar-opt w-12 h-12 rounded-2xl bg-white/10 text-2xl hover:scale-110 transition-transform border-2 border-transparent">🤖</button>
+                            <button type="button" onclick="selectAvatar('🐉')" class="avatar-opt w-12 h-12 rounded-2xl bg-white/10 text-2xl hover:scale-110 transition-transform border-2 border-transparent">🐉</button>
+                            <button type="button" onclick="selectAvatar('🦄')" class="avatar-opt w-12 h-12 rounded-2xl bg-white/10 text-2xl hover:scale-110 transition-transform border-2 border-transparent">🦄</button>
+                            <button type="button" onclick="selectAvatar('👑')" class="avatar-opt w-12 h-12 rounded-2xl bg-white/10 text-2xl hover:scale-110 transition-transform border-2 border-transparent">👑</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3">
+                        <button type="button" onclick="toggleEditProfile()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-gray-400 hover:text-white">Cancel</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyber-cyan to-cyber-green text-black shadow-lg">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Gamer Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-panel p-5 rounded-3xl border-b-4 border-cyber-pink">
+                    <div class="w-11 h-11 rounded-2xl bg-cyber-pink/20 text-cyber-pink flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-display font-black text-white" id="stat-played">14</p>
+                    <p class="text-xs font-bold text-gray-400 uppercase mt-1">Games Played</p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-3xl border-b-4 border-cyber-green">
+                    <div class="w-11 h-11 rounded-2xl bg-cyber-green/20 text-cyber-green flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-folder-plus"></i>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-display font-black text-white" id="stat-added">0</p>
+                    <p class="text-xs font-bold text-gray-400 uppercase mt-1">Games Added</p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-3xl border-b-4 border-cyber-yellow">
+                    <div class="w-11 h-11 rounded-2xl bg-cyber-yellow/20 text-cyber-yellow flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-display font-black text-white" id="stat-highscore">0</p>
+                    <p class="text-xs font-bold text-gray-400 uppercase mt-1">Best Arcade Score</p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-3xl border-b-4 border-cyber-cyan">
+                    <div class="w-11 h-11 rounded-2xl bg-cyber-cyan/20 text-cyber-cyan flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <p class="text-2xl sm:text-3xl font-display font-black text-white" id="stat-favorites">0</p>
+                    <p class="text-xs font-bold text-gray-400 uppercase mt-1">Favorite Games</p>
+                </div>
+            </div>
+
+            <!-- Achievements & Badges -->
+            <div class="glass-panel p-6 sm:p-8 rounded-3xl">
+                <h3 class="font-display text-xl font-bold mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-medal text-cyber-yellow"></i>
+                    <span>Unlocked Badges / നേട്ടങ്ങൾ</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-pink-500/20 to-purple-500/10 border border-pink-500/30">
+                        <span class="text-3xl">🌟</span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">JO Arcade Pioneer</h4>
+                            <p class="text-xs text-gray-300">Joined Free Games in JO</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-cyan-500/20 to-blue-500/10 border border-cyan-500/30">
+                        <span class="text-3xl">🛠️</span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Game Curator</h4>
+                            <p class="text-xs text-gray-300">Added custom games to library</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 to-orange-500/10 border border-amber-500/30">
+                        <span class="text-3xl">⚡</span>
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Reflex Master</h4>
+                            <p class="text-xs text-gray-300">Scored points in mini-games</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== INTERACTIVE PLAYABLE GAME MODAL ==================== -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-3xl rounded-3xl overflow-hidden neon-border-cyan flex flex-col max-h-[92vh]">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="modal-game-icon" class="text-2xl">🚀</span>
+                    <div>
+                        <h3 id="modal-game-title" class="font-display font-bold text-lg text-white">Cyber Star Blaster</h3>
+                        <p id="modal-game-subtitle" class="text-xs text-cyber-cyan">Move mouse or touch & drag to play!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="px-4 py-1.5 rounded-xl bg-cyber-dark border border-cyber-yellow/50 text-cyber-yellow font-display font-bold text-sm">
+                        SCORE: <span id="live-game-score">0</span>
+                    </div>
+                    <button onclick="closeGameModal()" class="w-10 h-10 rounded-xl bg-red-500/20 hover:bg-red-500 text-red-400 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Game Canvas Area -->
+            <div class="p-4 sm:p-6 flex-grow flex flex-col items-center justify-center relative">
+                <canvas id="miniGameCanvas" class="w-full h-[360px] sm:h-[420px] block"></canvas>
+
+                <!-- Game Over / Start Overlay inside Modal -->
+                <div id="canvas-overlay" class="hidden absolute inset-0 bg-cyber-dark/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                    <span class="text-5xl mb-3">🏆</span>
+                    <h4 id="overlay-title" class="font-display text-3xl font-black text-cyber-yellow mb-2">GAME OVER!</h4>
+                    <p class="text-gray-300 mb-6">Your Final Score: <span id="overlay-score" class="font-bold text-cyber-cyan text-xl">0</span></p>
+                    <button onclick="restartCurrentMiniGame()" class="px-8 py-3 rounded-2xl font-bold text-black bg-gradient-to-r from-cyber-green to-cyber-cyan hover:scale-105 transition-transform shadow-lg">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> Play Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-6 mt-12 text-center text-xs text-gray-400">
+        <p class="font-display tracking-wider">FREE GAMES IN <span class="text-cyber-pink">JO</span> • BUILT FOR GAMERS 🎮</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. INITIAL STATE & STORAGE ---
+        const DEFAULT_GAMES = [
+            {
+                id: 'g1',
+                title: 'Cyber Star Blaster',
+                category: 'Arcade',
+                engine: 'shooter',
+                desc: 'Blast neon asteroids and alien drones in deep cyberspace!',
+                theme: 'from-pink-600 via-purple-700 to-indigo-800',
+                icon: '🚀',
+                rating: '4.9',
+                isCustom: false
+            },
+            {
+                id: 'g2',
+                title: 'Neon Reflex Pulse',
+                category: 'Action',
+                engine: 'reflex',
+                desc: 'Test your lightning-fast gamer reflexes by catching glowing cyber orbs!',
+                theme: 'from-cyan-500 via-blue-600 to-purple-800',
+                icon: '⚡',
+                rating: '4.8',
+                isCustom: false
+            },
+            {
+                id: 'g3',
+                title: 'Prism Brick Breaker',
+                category: 'Puzzle',
+                engine: 'brick',
+                desc: 'Smash through glowing neon crystal walls with your plasma paddle!',
+                theme: 'from-amber-500 via-orange-600 to-red-700',
+                icon: '🧱',
+                rating: '4.7',
+                isCustom: false
+            },
+            {
+                id: 'g4',
+                title: 'Turbo Synth Drift',
+                category: 'Racing',
+                engine: 'shooter',
+                desc: 'High-speed futuristic synthwave highway dodging & laser action.',
+                theme: 'from-emerald-500 via-teal-600 to-cyan-800',
+                icon: '🏎️',
+                rating: '4.9',
+                isCustom: false
+            }
+        ];
+
+        const DEFAULT_PROFILE = {
+            username: 'CyberGamer_KL',
+            bio: 'Neon Arcade Lover | High Score Hunter 🎮✨',
+            avatar: '👾',
+            level: 12,
+            xp: 2450,
+            gamesPlayed: 14,
+            highScore: 320,
+            favorites: ['g1']
+        };
+
+        let games = JSON.parse(localStorage.getItem('neonverse_games')) || DEFAULT_GAMES;
+        let profile = JSON.parse(localStorage.getItem('neonverse_profile')) || DEFAULT_PROFILE;
+        let currentCategory = 'All';
+
+        // --- 2. NAVIGATION & UI UPDATES ---
+        function switchTab(tabName) {
+            // Hide all sections
+            ['home', 'add-game', 'profile'].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add('hidden');
+            });
+            // Show selected section
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            // Update Desktop Nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-cyber-pink', 'to-cyber-purple', 'text-white', 'shadow-lg', 'shadow-cyber-pink/30');
+                btn.classList.add('text-gray-300', 'hover:bg-white/10');
+            });
+            const activeDesktop = document.getElementById(`nav-${tabName}`);
+            if (activeDesktop) {
+                activeDesktop.classList.remove('text-gray-300', 'hover:bg-white/10');
+                activeDesktop.classList.add('bg-gradient-to-r', 'from-cyber-pink', 'to-cyber-purple', 'text-white', 'shadow-lg', 'shadow-cyber-pink/30');
+            }
+
+            // Update Mobile Nav styling
+            ['home', 'add-game', 'profile'].forEach(id => {
+                const mobBtn = document.getElementById(`mob-nav-${id}`);
+                if (mobBtn) {
+                    mobBtn.classList.toggle('text-cyber-pink', id === tabName);
+                    mobBtn.classList.toggle('text-gray-400', id !== tabName);
+                }
+            });
+
+            if (tabName === 'profile') syncProfileUI();
+            if (tabName === 'home') renderGames();
+        }
+
+        function showToast(message, colorClass = 'border-cyber-cyan text-white') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `glass-panel px-5 py-3 rounded-2xl border ${colorClass} shadow-2xl font-bold text-sm flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid fa-sparkles text-cyber-yellow"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- 3. RENDER GAMES & FILTERS ---
+        function filterGames(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                const isMatch = pill.getAttribute('data-cat') === category;
+                if (isMatch) {
+                    pill.className = 'cat-pill active px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-cyber-cyan to-blue-500 text-black shadow-md whitespace-nowrap';
+                } else {
+                    pill.className = 'cat-pill px-4 py-2 rounded-xl text-sm font-bold bg-white/5 text-gray-300 hover:bg-white/15 whitespace-nowrap';
+                }
+            });
+            renderGames();
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('games-grid');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = games.filter(g => {
+                const matchesCat = currentCategory === 'All' || g.category === currentCategory;
+                const matchesSearch = g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            document.getElementById('games-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-panel rounded-3xl p-12 text-center">
+                        <div class="text-5xl mb-3">🎮</div>
+                        <h3 class="font-display text-xl font-bold text-white">No Games Found</h3>
+                        <p class="text-gray-400 text-sm mt-1">Try changing your filter or add a new game!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(game => {
+                const isFav = profile.favorites.includes(game.id);
+                return `
+                    <div class="game-card glass-panel rounded-3xl overflow-hidden flex flex-col justify-between border border-white/10 group">
+                        <div>
+                            <!-- Colorful Cover Art -->
+                            <div class="h-44 bg-gradient-to-br ${game.theme} relative flex items-center justify-center overflow-hidden">
+                                <span class="text-6xl group-hover:scale-125 transition-transform duration-300 drop-shadow-lg">${game.icon}</span>
+                                
+                                <!-- Category Badge -->
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md text-xs font-bold text-white border border-white/15">
+                                    ${game.category}
+                                </span>
+
+                                <!-- Favorite Heart Button -->
+                                <button onclick="toggleFavorite('${game.id}')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-sm hover:scale-110 transition-transform ${isFav ? 'text-cyber-pink' : 'text-white/70'}">
+                                    <i class="fa-solid fa-heart"></i>
+                                </button>
+
+                                ${game.isCustom ? `<span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-md bg-cyber-green text-black font-black text-[10px] uppercase">Added By You</span>` : ''}
+                            </div>
+
+                            <!-- Game Info -->
+                            <div class="p-5">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h3 class="font-display font-bold text-lg text-white truncate">${game.title}</h3>
+                                    <span class="text-xs font-bold text-cyber-yellow flex items-center gap-1 shrink-0">
+                                        <i class="fa-solid fa-star"></i> ${game.rating || '5.0'}
+                                    </span>
+                                </div>
+                                <p class="text-gray-300 text-xs line-clamp-2 leading-relaxed">${game.desc}</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Footer -->
+                        <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                            <button onclick="playGameById('${game.id}')" class="flex-grow py-2.5 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyber-pink to-cyber-purple hover:from-cyber-cyan hover:to-blue-600 hover:text-black transition-all shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Now</span>
+                            </button>
+                            ${game.isCustom ? `
+                                <button onclick="deleteCustomGame('${game.id}')" title="Delete Game" class="w-10 h-10 rounded-xl bg-red-500/15 hover:bg-red-500 text-red-400 hover:text-white flex items-center justify-center transition-colors">
+                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 4. ADD & MANAGE GAMES ---
+        document.getElementById('game-engine').addEventListener('change', function(e) {
+            const urlGroup = document.getElementById('external-url-group');
+            urlGroup.classList.toggle('hidden', e.target.value !== 'external');
+        });
+
+        function handleAddGame(event) {
+            event.preventDefault();
+            const title = document.getElementById('game-title').value.trim();
+            const category = document.getElementById('game-category').value;
+            const engine = document.getElementById('game-engine').value;
+            const url = document.getElementById('game-url').value.trim();
+            const desc = document.getElementById('game-desc').value.trim();
+            const themeRaw = document.querySelector('input[name="coverTheme"]:checked').value;
+            const [theme, icon] = themeRaw.split('|');
+
+            const newGame = {
+                id: 'custom_' + Date.now(),
+                title,
+                category,
+                engine,
+                url,
+                desc,
+                theme,
+                icon,
+                rating: '5.0',
+                isCustom: true
+            };
+
+            games.unshift(newGame);
+            localStorage.setItem('neonverse_games', JSON.stringify(games));
+
+            // Reward XP for adding a game
+            addXP(150);
+
+            document.getElementById('add-game-form').reset();
+            document.getElementById('external-url-group').classList.add('hidden');
+            
+            showToast(`"${title}" added to Free Games in JO! (+150 XP)`, 'border-cyber-green text-cyber-green');
+            switchTab('home');
+        }
+
+        function deleteCustomGame(id) {
+            games = games.filter(g => g.id !== id);
+            profile.favorites = profile.favorites.filter(favId => favId !== id);
+            localStorage.setItem('neonverse_games', JSON.stringify(games));
+            localStorage.setItem('neonverse_profile', JSON.stringify(profile));
+            renderGames();
+            showToast('Game removed from library.', 'border-red-400 text-red-300');
+        }
+
+        function toggleFavorite(id) {
+            const idx = profile.favorites.indexOf(id);
+            if (idx === -1) {
+                profile.favorites.push(id);
+                showToast('Added to Favorites! ❤️', 'border-cyber-pink text-cyber-pink');
+            } else {
+                profile.favorites.splice(idx, 1);
+            }
+            localStorage.setItem('neonverse_profile', JSON.stringify(profile));
+            renderGames();
+        }
+
+        // --- 5. PROFILE MANAGEMENT ---
+        let selectedEditAvatar = profile.avatar;
+
+        function syncProfileUI() {
+            document.getElementById('header-username').textContent = profile.username;
+            document.getElementById('header-level').textContent = profile.level;
+            document.getElementById('header-avatar').textContent = profile.avatar;
+
+            document.getElementById('profile-name-display').textContent = profile.username;
+            document.getElementById('profile-bio-display').textContent = profile.bio;
+            document.getElementById('profile-emoji').textContent = profile.avatar;
+            document.getElementById('profile-level').textContent = profile.level;
+            document.getElementById('profile-xp').textContent = profile.xp.toLocaleString();
+
+            const pct = Math.min(100, Math.round((profile.xp % 3000) / 30));
+            document.getElementById('xp-bar-fill').style.width = `${pct}%`;
+
+            const customCount = games.filter(g => g.isCustom).length;
+            document.getElementById('stat-played').textContent = profile.gamesPlayed;
+            document.getElementById('stat-added').textContent = customCount;
+            document.getElementById('stat-highscore').textContent = profile.highScore;
+            document.getElementById('stat-favorites').textContent = profile.favorites.length;
+        }
+
+        function toggleEditProfile() {
+            const panel = document.getElementById('edit-profile-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                document.getElementById('edit-username').value = profile.username;
+                document.getElementById('edit-bio').value = profile.bio;
+                selectAvatar(profile.avatar);
+            }
+        }
+
+        function selectAvatar(emoji) {
+            selectedEditAvatar = emoji;
+            document.querySelectorAll('.avatar-opt').forEach(btn => {
+                btn.classList.toggle('border-cyber-pink', btn.textContent.trim() === emoji);
+                btn.classList.toggle('border-transparent', btn.textContent.trim() !== emoji);
+            });
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            profile.username = document.getElementById('edit-username').value.trim() || 'CyberGamer';
+            profile.bio = document.getElementById('edit-bio').value.trim();
+            profile.avatar = selectedEditAvatar;
+            localStorage.setItem('neonverse_profile', JSON.stringify(profile));
+            syncProfileUI();
+            toggleEditProfile();
+            showToast('Profile Updated Successfully! ✨', 'border-cyber-cyan text-cyber-cyan');
+        }
+
+        function addXP(amount) {
+            profile.xp += amount;
+            profile.level = Math.floor(profile.xp / 500) + 1;
+            localStorage.setItem('neonverse_profile', JSON.stringify(profile));
+            syncProfileUI();
+        }
+
+        // --- 6. INTERACTIVE MINI-GAME ENGINE (CANVAS) ---
+        let activeEngine = null;
+        let animationFrameId = null;
+        let currentScore = 0;
+        let isGameOver = false;
+
+        function playGameById(id) {
+            const game = games.find(g => g.id === id);
+            if (!game) return;
+
+            profile.gamesPlayed += 1;
+            addXP(50);
+
+            if (game.engine === 'external' && game.url) {
+                window.open(game.url, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            launchBuiltInGame(game.engine, game.title, game.icon);
+        }
+
+        function launchBuiltInGame(engineType, customTitle = null, customIcon = null) {
+            const modal = document.getElementById('game-modal');
+            modal.classList.remove('hidden');
+
+            const titles = {
+                shooter: { t: 'Cyber Star Blaster', i: '🚀', sub: 'Move mouse or touch & drag to dodge & blast!' },
+                reflex: { t: 'Neon Reflex Pulse', i: '⚡', sub: 'Click or tap the glowing neon targets before they shrink!' },
+                brick: { t: 'Prism Brick Breaker', i: '🧱', sub: 'Slide paddle to bounce the energy orb and smash bricks!' }
+            };
+
+            const meta = titles[engineType] || titles.shooter;
+            document.getElementById('modal-game-title').textContent = customTitle || meta.t;
+            document.getElementById('modal-game-icon').textContent = customIcon || meta.i;
+            document.getElementById('modal-game-subtitle').textContent = meta.sub;
+
+            activeEngine = engineType;
+            startMiniGame(engineType);
+        }
+
+        function closeGameModal() {
+            document.getElementById('game-modal').classList.add('hidden');
+            cancelAnimationFrame(animationFrameId);
+        }
+
+        function restartCurrentMiniGame() {
+            if (activeEngine) startMiniGame(activeEngine);
+        }
+
+        function startMiniGame(type) {
+            cancelAnimationFrame(animationFrameId);
+            document.getElementById('canvas-overlay').classList.add('hidden');
+            currentScore = 0;
+            isGameOver = false;
+            updateScoreUI(0);
+
+            const canvas = document.getElementById('miniGameCanvas');
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            const ctx = canvas.getContext('2d');
+
+            if (type === 'shooter') runSpaceShooter(canvas, ctx);
+            else if (type === 'reflex') runReflexClicker(canvas, ctx);
+            else if (type === 'brick') runBrickBreaker(canvas, ctx);
+        }
+
+        function updateScoreUI(val) {
+            currentScore = val;
+            document.getElementById('live-game-score').textContent = currentScore;
+            if (currentScore > profile.highScore) {
+                profile.highScore = currentScore;
+                localStorage.setItem('neonverse_profile', JSON.stringify(profile));
+            }
+        }
+
+        function triggerGameOver() {
+            isGameOver = true;
+            cancelAnimationFrame(animationFrameId);
+            document.getElementById('overlay-score').textContent = currentScore;
+            document.getElementById('canvas-overlay').classList.remove('hidden');
+            syncProfileUI();
+        }
+
+        // MINI-GAME 1: NEON SPACE SHOOTER
+        function runSpaceShooter(canvas, ctx) {
+            let playerX = canvas.width / 2;
+            const playerY = canvas.height - 45;
+            let bullets = [];
+            let enemies = [];
+            let frame = 0;
+
+            const moveHandler = (clientX) => {
+                const r = canvas.getBoundingClientRect();
+                playerX = Math.max(25, Math.min(canvas.width - 25, clientX - r.left));
+            };
+            canvas.onmousemove = (e) => moveHandler(e.clientX);
+            canvas.ontouchmove = (e) => { e.preventDefault(); moveHandler(e.touches[0].clientX); };
+
+            function loop() {
+                if (isGameOver) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frame++;
+
+                // Auto fire lasers
+                if (frame % 14 === 0) {
+                    bullets.push({ x: playerX, y: playerY - 15 });
+                }
+
+                // Spawn neon enemies
+                if (frame % 38 === 0) {
+                    const colors = ['#ff007f', '#ffe600', '#00ff88', '#9d00ff'];
+                    enemies.push({
+                        x: Math.random() * (canvas.width - 40) + 20,
+                        y: -20,
+                        r: 16 + Math.random() * 8,
+                        speed: 2.2 + Math.min(4, currentScore / 150),
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+
+                // Draw Player Ship
+                ctx.save();
+                ctx.fillStyle = '#00f0ff';
+                ctx.shadowColor = '#00f0ff';
+                ctx.shadowBlur = 15;
+                ctx.beginPath();
+                ctx.moveTo(playerX, playerY - 20);
+                ctx.lineTo(playerX - 18, playerY + 15);
+                ctx.lineTo(playerX + 18, playerY + 15);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // Update & Draw Bullets
+                ctx.fillStyle = '#ffe600';
+                bullets.forEach((b, i) => {
+                    b.y -= 8;
+                    ctx.fillRect(b.x - 2.5, b.y, 5, 14);
+                    if (b.y < 0) bullets.splice(i, 1);
+                });
+
+                // Update & Draw Enemies
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    const en = enemies[i];
+                    en.y += en.speed;
+
+                    ctx.save();
+                    ctx.fillStyle = en.color;
+                    ctx.shadowColor = en.color;
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.arc(en.x, en.y, en.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Bullet collision
+                    for (let j = bullets.length - 1; j >= 0; j--) {
+                        const b = bullets[j];
+                        const dist = Math.hypot(en.x - b.x, en.y - b.y);
+                        if (dist < en.r + 6) {
+                            enemies.splice(i, 1);
+                            bullets.splice(j, 1);
+                            updateScoreUI(currentScore + 10);
+                            break;
+                        }
+                    }
+
+                    // Bottom collision
+                    if (en.y > canvas.height + en.r) {
+                        triggerGameOver();
+                        return;
+                    }
+                }
+
+                animationFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // MINI-GAME 2: NEON REFLEX CLICKER
+        function runReflexClicker(canvas, ctx) {
+            let targets = [];
+            let lives = 3;
+            let frame = 0;
+
+            const clickHandler = (clientX, clientY) => {
+                if (isGameOver) return;
+                const r = canvas.getBoundingClientRect();
+                const x = clientX - r.left;
+                const y = clientY - r.top;
+
+                for (let i = targets.length - 1; i >= 0; i--) {
+                    const t = targets[i];
+                    if (Math.hypot(t.x - x, t.y - y) <= t.r + 8) {
+                        targets.splice(i, 1);
+                        updateScoreUI(currentScore + 15);
+                        break;
+                    }
+                }
+            };
+
+            canvas.onmousedown = (e) => clickHandler(e.clientX, e.clientY);
+            canvas.ontouchstart = (e) => {
+                e.preventDefault();
+                clickHandler(e.touches[0].clientX, e.touches[0].clientY);
+            };
+
+            function loop() {
+                if (isGameOver) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frame++;
+
+                if (frame % 45 === 0) {
+                    const colors = ['#ff007f', '#00f0ff', '#00ff88', '#ffe600'];
+                    targets.push({
+                        x: 45 + Math.random() * (canvas.width - 90),
+                        y: 55 + Math.random() * (canvas.height - 100),
+                        r: 34,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+
+                // Draw Lives
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Orbitron, sans-serif';
+                ctx.fillText(`LIVES: ${'❤️'.repeat(lives)}`, 20, 30);
+
+                for (let i = targets.length - 1; i >= 0; i--) {
+                    const t = targets[i];
+                    t.r -= 0.25;
+
+                    if (t.r <= 6) {
+                        targets.splice(i, 1);
+                        lives--;
+                        if (lives <= 0) {
+                            triggerGameOver();
+                            return;
+                        }
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.strokeStyle = t.color;
+                    ctx.lineWidth = 4;
+                    ctx.shadowColor = t.color;
+                    ctx.shadowBlur = 15;
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = t.color + '44';
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                animationFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // MINI-GAME 3: PRISM BRICK BREAKER
+        function runBrickBreaker(canvas, ctx) {
+            const paddleW = 110;
+            const paddleH = 14;
+            let paddleX = (canvas.width - paddleW) / 2;
+            let ballX = canvas.width / 2;
+            let ballY = canvas.height - 50;
+            let dx = 3.8;
+            let dy = -3.8;
+
+            const cols = 6;
+            const rows = 4;
+            const padding = 10;
+            const offsetTop = 35;
+            const offsetLeft = 20;
+            const brickW = (canvas.width - offsetLeft * 2 - padding * (cols - 1)) / cols;
+            const brickH = 22;
+            const rowColors = ['#ff007f', '#9d00ff', '#00f0ff', '#00ff88'];
+
+            let bricks = [];
+            for (let c = 0; c < cols; c++) {
+                bricks[c] = [];
+                for (let r = 0; r < rows; r++) {
+                    bricks[c][r] = { x: 0, y: 0, alive: true, color: rowColors[r] };
+                }
+            }
+
+            const moveHandler = (clientX) => {
+                const r = canvas.getBoundingClientRect();
+                paddleX = Math.max(0, Math.min(canvas.width - paddleW, clientX - r.left - paddleW / 2));
+            };
+            canvas.onmousemove = (e) => moveHandler(e.clientX);
+            canvas.ontouchmove = (e) => { e.preventDefault(); moveHandler(e.touches[0].clientX); };
+
+            function loop() {
+                if (isGameOver) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                let remaining = 0;
+                for (let c = 0; c < cols; c++) {
+                    for (let r = 0; r < rows; r++) {
+                        const b = bricks[c][r];
+                        if (!b.alive) continue;
+                        remaining++;
+                        const bx = offsetLeft + c * (brickW + padding);
+                        const by = offsetTop + r * (brickH + padding);
+                        b.x = bx;
+                        b.y = by;
+
+                        ctx.fillStyle = b.color;
+                        ctx.beginPath();
+                        ctx.roundRect(bx, by, brickW, brickH, 6);
+                        ctx.fill();
+
+                        if (ballX > bx && ballX < bx + brickW && ballY > by && ballY < by + brickH) {
+                            dy = -dy;
+                            b.alive = false;
+                            updateScoreUI(currentScore + 20);
+                        }
+                    }
+                }
+
+                if (remaining === 0) {
+                    triggerGameOver();
+                    document.getElementById('overlay-title').textContent = 'STAGE CLEARED! 🎉';
+                    return;
+                }
+
+                // Draw Paddle
+                ctx.fillStyle = '#00f0ff';
+                ctx.beginPath();
+                ctx.roundRect(paddleX, canvas.height - 26, paddleW, paddleH, 8);
+                ctx.fill();
+
+                // Draw Ball
+                ctx.fillStyle = '#ffe600';
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, 9, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (ballX + dx > canvas.width - 9 || ballX + dx < 9) dx = -dx;
+                if (ballY + dy < 9) dy = -dy;
+                else if (ballY + dy > canvas.height - 26 - 9) {
+                    if (ballX > paddleX && ballX < paddleX + paddleW) {
+                        dy = -Math.abs(dy);
+                    } else if (ballY > canvas.height) {
+                        triggerGameOver();
+                        return;
+                    }
+                }
+
+                ballX += dx;
+                ballY += dy;
+                animationFrameId = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        // --- 7. BOOTSTRAP APP ---
+        window.onload = function() {
+            syncProfileUI();
+            renderGames();
+        };
+    </script>
+</body>
+</html>
